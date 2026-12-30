@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="__BG__">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="__NAME__">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>__NAME__</title>
+<style>
+  :root{ __COLORS__ }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{padding:max(12px,env(safe-area-inset-top)) 12px calc(110px + env(safe-area-inset-bottom))}
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 12px}
+  h1{font-size:22px;margin:0;letter-spacing:.3px}
+  .date{display:flex;align-items:center;gap:8px}
+  .date label{color:var(--dim);font-size:13px}
+  input[type=date]{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;color-scheme:dark}
+  .late{color:var(--accent);font-size:12px;text-align:right;margin-top:-8px;margin-bottom:8px;min-height:14px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin:0 0 10px;font-weight:600;display:flex;justify-content:space-between}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0}
+  .name{font-size:18px;font-weight:600}
+  .ctr{display:flex;align-items:center;gap:6px}
+  .ctr button{width:54px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--button);color:var(--text);font-size:26px;font-weight:700;touch-action:manipulation}
+  .ctr button.plus{background:var(--on);border-color:#5f7f47}
+  .ctr button:active{transform:scale(.95)}
+  .ctr .n{width:44px;text-align:center;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .n.zero{color:#6c7663}
+  .total{font-size:15px;color:var(--text)}
+  .total b{color:var(--accent);font-size:20px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--button);color:var(--text);border-radius:999px;padding:11px 15px;font-size:16px;touch-action:manipulation}
+  .chip.on{background:var(--on);border-color:#7fa35f;color:var(--text);font-weight:600}
+  .other{margin-top:10px;width:100%;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;display:none}
+  .other.show{display:block}
+  .wx{font-size:15px;color:var(--text)}
+  .wx .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .wx .cell{background:var(--field);border-radius:10px;padding:8px}
+  .wx .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+  .wx .v{font-size:17px;font-weight:600;margin-top:2px}
+  .wx .note{color:var(--dim);font-size:12px;margin-top:8px}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+  #submit{width:100%;height:58px;border:0;border-radius:14px;background:var(--accent);color:var(--bg);font-size:19px;font-weight:800;letter-spacing:.3px}
+  #submit:disabled{opacity:.55}
+  .toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));background:#e9efe0;color:#1c2418;border-radius:12px;padding:12px 14px;font-weight:600;display:none;box-shadow:0 6px 20px #0008}
+  .toast.err{background:var(--bad);color:#fff}
+  .toast.show{display:block}
+  a{color:var(--accent)}
+  .foot{color:var(--dim);font-size:12px;text-align:center;margin-top:6px}
+  h1{display:flex;align-items:center;gap:10px}
+  h1 img{width:34px;height:34px;border-radius:9px;display:block}
+  header h1{min-width:0;overflow-wrap:anywhere}
+  .date{flex-direction:column;align-items:flex-end;gap:3px}
+  .date label{white-space:nowrap}
+  .f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+  .f:first-of-type{border-top:0}
+  .f label{font-size:18px;font-weight:600}
+  .f input{width:148px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:18px;text-align:center;color-scheme:dark}
+  .lbl{font-size:15px;color:var(--dim);margin:14px 0 8px}
+  h2+.lbl,details>.lbl:first-of-type{margin-top:0}
+  textarea.other,input.wide{display:block;width:100%;margin-top:0;font:inherit;font-size:16px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+  .chip.add{border-style:dashed;color:var(--dim)}
+  .chip.x::after{content:" ✕";color:var(--bad)}
+  .hint{color:var(--dim);font-size:12px;margin-top:8px}
+  details>summary{list-style:none;cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);font-weight:600;display:flex;justify-content:space-between}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::after{content:"+";font-size:18px;line-height:1}
+  details[open]>summary{margin-bottom:12px}
+  details[open]>summary::after{content:"−"}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1><img src="icon-192.png" alt=""><span>__NAME__</span></h1>
+  <div class="date"><label for="date">Hunt date</label><input id="date" type="date"></div>
+</header>
+<div class="late" id="late"></div>
+
+<section class="hunt" data-need="youth">
+  <h2>Kind of hunt</h2>
+  <div class="chips" id="day"></div>
+</section>
+
+<section class="hunt">
+  <h2><span>Birds</span><span class="total">Total <b id="total">0</b></span></h2>
+  <div id="species"></div>
+</section>
+
+<section class="off">
+  <h2>Why nobody hunted</h2>
+  <div class="chips" id="reason"></div>
+</section>
+
+<section class="hunt">
+  <h2>Time of day</h2>
+  <div class="f"><label for="start">Start</label><input id="start" type="time"></div>
+  <div class="f"><label for="stop">Stop</label><input id="stop" type="time"></div>
+</section>
+
+<section class="hunt">
+  <h2>Who hunted</h2>
+  <div id="hunters"></div>
+  <div class="chips" id="who" style="margin-top:8px"></div>
+  <input class="other" id="newName" placeholder="Type a name, then tap Done" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+  <div class="hint" id="whoHint"></div>
+</section>
+
+<section class="hunt">
+  <h2 id="flockHead">Flocks</h2>
+  <div id="flocks"></div>
+</section>
+
+<section id="water">
+  <h2>Water</h2>
+  <div class="f" data-need="pond"><label for="pond">Pond level (ft)</label><input id="pond" inputmode="decimal" autocomplete="off"></div>
+  <div class="f" data-need="well"><label for="well">Well hours</label><input id="well" inputmode="decimal" autocomplete="off"></div>
+  <div class="hunt" data-need="ice">
+    <div class="lbl">Ice</div>
+    <div class="chips" id="ice"></div>
+  </div>
+</section>
+
+<section class="wx hunt" data-need="weather">
+  <h2><span>Weather</span><span id="wxSrc" style="text-transform:none;letter-spacing:0"></span></h2>
+  <div id="wx">Loading…</div>
+</section>
+
+<section class="hunt">
+  <details>
+    <summary>More details</summary>
+    <div class="lbl">Sky</div>
+    <div class="chips" id="sky"></div>
+    <div class="lbl">Wind shifts</div>
+    <input class="wide" id="shifts" placeholder="NW to N at 9" autocomplete="off" aria-label="Wind shifts">
+    <div data-need="dam">
+      <div class="lbl">Water direction at the dam</div>
+      <div class="chips" id="flow"></div>
+      <div class="f" style="margin-top:12px"><label for="damPond">Dam, pond side (ft)</label><input id="damPond" inputmode="decimal" autocomplete="off"></div>
+      <div class="f"><label for="damDitch">Dam, ditch side (ft)</label><input id="damDitch" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div id="extras"></div>
+  </details>
+</section>
+
+<section>
+  <h2>Notes</h2>
+  <textarea class="other show" id="notes" rows="2" aria-label="Notes"></textarea>
+</section>
+
+<div class="foot"><span id="sheetNote"></span><a href="#" id="reset">Clear</a><br><a href="#" id="offLink" style="display:inline-block;padding:10px">Log a day nobody hunted</a></div>
+
+<div class="toast" id="toast"></div>
+<div class="bar"><button id="submit">Log hunt</button></div>
+
+<script>
+// Built from config.json by build.py. Change config.json and rebuild instead of editing this file.
+const CFG = __CONFIG__;
+const TZ = CFG.timezone, E = CFG.form.entries, FORM = CFG.form.action, SPECIES = CFG.species, NORTH = CFG.north || [];
+const has = f => f === 'weather' ? !!CFG.location : !!CFG.features[f];
+const FLOCKS = [...(has('flocks') ? ['Groups seen', 'Groups committed'] : []), 'Cripples lost'];
+const PICK = {                     // element ID: [question title, choices]
+  reason: ['Reason not hunted', CFG.choices.reason], sky: ['Sky', CFG.choices.sky]
+};
+if (has('youth')) PICK.day = ['Day type', ['Regular hunt', 'Youth hunt']];
+if (has('ice')) PICK.ice = ['Ice cover', CFG.choices.ice];
+if (has('dam')) PICK.flow = ['Water direction', CFG.choices.flow];
+const NUMS = [];                   // [element ID, question title]
+if (has('pond')) NUMS.push(['pond', 'Pond level (ft)']);
+if (has('well')) NUMS.push(['well', 'Well hours']);
+if (has('dam')) NUMS.push(['damPond', 'Dam, pond side (ft)'], ['damDitch', 'Dam, ditch side (ft)']);
+const TEXTS = [['shifts', 'Wind shifts']];
+
+// ============================ STATE ============================
+const $ = id => document.getElementById(id);
+const store = { get(k,d){ try{ return JSON.parse(localStorage.getItem(CFG.slug+'.'+k)) ?? d }catch{ return d } },
+                set(k,v){ try{ localStorage.setItem(CFG.slug+'.'+k, JSON.stringify(v)) }catch{} } };
+const counts = Object.fromEntries(SPECIES.map(n => [n, 0]));
+const flocks = {};                 // blank until tapped, so "not counted" is not saved as 0
+const sel = {};
+let names = store.get('names', []), who = new Set(), hunters = 0, editing = false;
+let wx = null, wxSeq = 0;
+
+const localToday = () => new Date().toLocaleDateString('en-CA', {timeZone: TZ});
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const isOff = () => sel.day === 'Not hunted';
+
+// ============================ UI ============================
+const stepper = (kind, n, v) => `
+    <div class="row"><span class="name">${esc(n)}</span>
+      <span class="ctr">
+        <button data-k="${kind}" data-s="${esc(n)}" data-d="-1" aria-label="minus ${esc(n)}">−</button>
+        <span class="n ${v ? '' : 'zero'}" data-n="${esc(n)}">${v ?? '–'}</span>
+        <button class="plus" data-k="${kind}" data-s="${esc(n)}" data-d="1" aria-label="plus ${esc(n)}">+</button>
+      </span></div>`;
+const total = () => Object.values(counts).reduce((a, b) => a + b, 0);
+function show(n, v){ const el = document.querySelector(`[data-n="${CSS.escape(n)}"]`); el.textContent = v ?? '–'; el.classList.toggle('zero', !v); }
+function updateCounts(){
+  for (const n of SPECIES) show(n, counts[n]);
+  for (const n of FLOCKS) show(n, flocks[n]);
+  show('Hunters', hunters);
+  $('total').textContent = total();
+}
+function renderChips(){
+  for (const k in PICK) $(k).innerHTML = PICK[k][1].map(v => `<button class="chip ${sel[k] === v ? 'on' : ''}" data-v="${esc(v)}">${esc(v)}</button>`).join('');
+  $('who').innerHTML = names.map(v => `<button class="chip ${editing ? 'x' : who.has(v) ? 'on' : ''}" data-v="${esc(v)}">${esc(v)}</button>`).join('') +
+    `<button class="chip add" id="addName">${editing ? 'Done' : names.length ? 'Edit names' : '+ Add names'}</button>`;
+  $('newName').classList.toggle('show', editing);
+  $('whoHint').textContent = editing ? 'Tap a name to remove it. Names stay on this phone.' : '';
+  document.querySelectorAll('.hunt').forEach(el => el.hidden = isOff());
+  $('water').hidden = !(has('pond') || has('well') || (has('ice') && !isOff()));
+  $('offLink').textContent = isOff() ? 'Back to logging a hunt' : 'Log a day nobody hunted';
+  document.querySelectorAll('.off').forEach(el => el.hidden = !isOff());
+  if (!$('submit').disabled) $('submit').textContent = isOff() ? 'Log day' : 'Log hunt';
+}
+function renderDateNote(){
+  const d = $('date').value, t = localToday();
+  $('late').textContent = d && d !== t ? (d > t ? 'That date is in the future' : 'Logging an earlier hunt') : '';
+}
+function addNames(){
+  for (const raw of $('newName').value.split(',')){
+    const v = raw.trim();
+    if (v && !names.some(n => n.toLowerCase() === v.toLowerCase())) names.push(v);
+  }
+  $('newName').value = ''; store.set('names', names);
+}
+$('newName').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); addNames(); renderChips(); } });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s){
+    const n = b.dataset.s, d = +b.dataset.d;
+    if (b.dataset.k === 'bird') counts[n] = Math.max(0, counts[n] + d);
+    if (b.dataset.k === 'hunters') hunters = Math.max(0, hunters + d);
+    if (b.dataset.k === 'flock')flocks[n] = Math.max(0, (flocks[n] ?? 0) + d);
+    updateCounts(); if (navigator.vibrate) navigator.vibrate(8); return;
+  }
+  if (b.id === 'addName'){ if (editing) addNames(); editing = !editing; renderChips(); if (editing) $('newName').focus(); return; }
+  const v = b.dataset.v; if (v === undefined) return;
+  const box = b.parentElement.id;
+  if (box === 'who'){
+    if (editing){ names = names.filter(n => n !== v); store.set('names', names); if (who.delete(v)) hunters = Math.max(0, hunters - 1); }
+    else if (who.has(v)){ who.delete(v); hunters = Math.max(0, hunters - 1); }
+    else { who.add(v); hunters++; }
+    updateCounts();
+  }
+  else sel[box] = sel[box] === v && box !== 'day' ? null : v;
+  renderChips();
+});
+$('date').addEventListener('change', () => { renderDateNote(); loadWeather(); });
+$('offLink').addEventListener('click', e => { e.preventDefault(); sel.day = isOff() ? 'Regular hunt' : 'Not hunted'; renderChips(); scrollTo(0, 0); });
+$('reset').addEventListener('click', e => { e.preventDefault(); resetForm(); });
+
+// ============================ WEATHER ============================
+const COMPASS = ['N','NE','E','SE','S','SW','W','NW'];
+const compass = deg => deg == null ? null : COMPASS[Math.round(deg / 45) % 8];
+const avg = a => a.length && a.every(x => x != null) ? a.reduce((s, x) => s + x, 0) / a.length : null;
+const fix = (x, n) => x == null ? null : x.toFixed(n);
+const signed = x => x == null ? null : (x > 0 ? '+' : '') + x.toFixed(2);
+function dayBefore(date, n){ const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); }
+
+async function openMeteo(points, from, to, want){
+  const q = `latitude=${points.map(p => p[0])}&longitude=${points.map(p => p[1])}&start_date=${from}&end_date=${to}` +
+            `&timezone=${encodeURIComponent(TZ)}&models=${CFG.weatherModel}&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&${want}`;
+  for (const host of ['https://api.open-meteo.com/v1/forecast', 'https://archive-api.open-meteo.com/v1/archive']){
+    try { const r = await fetch(`${host}?${q}`); if (r.ok) return [].concat(await r.json()); } catch {}
+  }
+  return null;
+}
+async function localWx(date){          // 7 am reading, and rain over the seven days before the hunt
+  const j = (await openMeteo([CFG.location], dayBefore(date, 7), date, 'hourly=temperature_2m,wind_speed_10m,wind_direction_10m&daily=precipitation_sum'))?.[0];
+  if (!j?.hourly) return {};
+  const i = j.hourly.time.indexOf(date + 'T07:00'), rain = j.daily.precipitation_sum.slice(0, 7);
+  return { temp: j.hourly.temperature_2m[i], wind: j.hourly.wind_speed_10m[i], dir: compass(j.hourly.wind_direction_10m[i]),
+           rain: rain.length === 7 && rain.every(x => x != null) ? rain.reduce((a, b) => a + b, 0) : null };
+}
+async function northWx(date){          // average daily high over the three days before the hunt
+  const points = NORTH.flatMap(g => g.points); if (!points.length) return {};
+  const j = await openMeteo(points, dayBefore(date, 3), dayBefore(date, 1), 'daily=temperature_2m_max');
+  if (!j || j.length !== points.length) return {};
+  const highs = j.map(c => avg(c.daily.temperature_2m_max)); let i = 0;
+  const north = NORTH.map(g => avg(highs.slice(i, i += g.points.length)));
+  return north.some(x => x != null) ? { north } : {};
+}
+function sevenAm(day){                 // 7 am at the spot, as a UTC timestamp
+  const t = Date.parse(day + 'T07:00:00Z');
+  const wall = new Date(t).toLocaleString('sv-SE', {timeZone: TZ}).replace(' ', 'T') + 'Z';
+  return t + (t - Date.parse(wall));
+}
+let gauge = null;
+async function river(date){            // NOAA keeps about 30 days here
+  if (!CFG.river) return {};
+  if (!gauge || Date.now() - gauge.at > 6e5){
+    const r = await fetch(`https://api.water.noaa.gov/nwps/v1/gauges/${CFG.river.gauge}/stageflow/observed`);
+    if (!r.ok) throw new Error('gauge ' + r.status);
+    gauge = { at: Date.now(), rows: (await r.json()).data.map(d => [Date.parse(d.validTime), d.primary]).filter(d => d[1] > -90) };
+  }
+  const at = day => {                  // reading nearest 7 am, within 3 hours
+    const t = sevenAm(day);
+    const near = gauge.rows.reduce((b, r) => !b || Math.abs(r[0] - t) < Math.abs(b[0] - t) ? r : b, null);
+    return near && Math.abs(near[0] - t) <= 108e5 ? near[1] : null;
+  };
+  const now = at(date), then = at(dayBefore(date, 3));
+  return { stage: now, change: now != null && then != null ? Math.round((now - then) * 100) / 100 : null };
+}
+async function loadWeather(){
+  if (!has('weather')) return;
+  const seq = ++wxSeq, date = $('date').value;
+  wx = null; $('wx').innerHTML = 'Loading…'; $('wxSrc').textContent = '';
+  if (!date || date > localToday()) return renderWeather();
+  const got = await Promise.all([localWx(date), northWx(date), river(date)].map(p => p.catch(e => (console.warn(e), {}))));
+  if (seq !== wxSeq) return;
+  wx = Object.assign({ date }, ...got);
+  renderWeather();
+}
+function renderWeather(){
+  if (!wx || !Object.keys(wx).some(k => k !== 'date' && wx[k] != null)){
+    $('wx').innerHTML = '<div class="note">No weather data for this date. The hunt still logs without it.</div>'; return;
+  }
+  $('wxSrc').textContent = '7a';
+  const cell = (k, val) => `<div class="cell"><div class="k">${k}</div><div class="v">${val ?? '–'}</div></div>`;
+  $('wx').innerHTML = `<div class="grid">
+      ${cell('Temp', wx.temp != null ? Math.round(wx.temp) + '°F' : null)}
+      ${cell('Wind', wx.wind != null ? `${wx.dir} ${Math.round(wx.wind)} mph` : null)}
+      ${cell('Rain 7 days', wx.rain != null ? fix(wx.rain, 2) + ' in' : null)}
+      ${CFG.river ? cell('River', wx.stage != null ? fix(wx.stage, 1) + ' ft' : null) + cell('River 3 days', wx.change != null ? signed(wx.change) + ' ft' : null) : ''}
+      ${NORTH.length ? cell('Highs north', wx.north ? wx.north.map(x => x == null ? '–' : Math.round(x)).join(' / ') + '°F' : null) : ''}
+    </div><div class="note">Open-Meteo model${CFG.river ? ' · River at ' + esc(CFG.river.name) : ''}${NORTH.length ? ' · Highs north are 3-day averages, ' + NORTH.map(g => esc(g.label)).join(' / ') : ''}</div>`;
+}
+
+// ============================ SUBMIT ============================
+function toast(msg, err){
+  const t = $('toast'); t.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', err ? 6000 : 3500);
+}
+function resetForm(){
+  for (const k in counts) counts[k] = 0;
+  for (const k in flocks) delete flocks[k];
+  for (const k in PICK) sel[k] = null;
+  sel.day = 'Regular hunt'; who = new Set(); hunters = 0; editing = false;
+  for (const id of ['start', 'stop', 'notes', 'newName', ...NUMS.map(n => n[0]), ...TEXTS.map(t => t[0])]) $(id).value = '';
+  $('date').value = localToday(); renderDateNote();
+  updateCounts(); renderChips(); loadWeather();
+}
+const OFF_NUMS = NUMS.filter(([id]) => id === 'pond' || id === 'well');
+const num = id => $(id).value.trim().replace(',', '.');
+// The form turns down an incomplete entry without telling this page, so check everything first.
+function problem(){
+  if (!$('date').value) return 'Pick the hunt date.';
+  if ($('date').value > localToday()) return 'That date is in the future.';
+  if (isOff() && !sel.reason) return 'Pick why nobody hunted.';
+  for (const [id, label] of isOff() ? OFF_NUMS : NUMS)
+    if (num(id) && !/^(\d+\.?\d*|\.\d+)$/.test(num(id))) return `${label} must be a number.`;
+  if (isOff()) return null;
+  if (!$('start').value || !$('stop').value) return 'Enter the start and stop times.';
+  if ($('stop').value <= $('start').value) return 'Stop time must be after start time.';
+  if (!hunters) return 'Enter how many hunted.';
+  if ((flocks['Groups committed'] ?? 0) > (flocks['Groups seen'] ?? Infinity)) return 'More groups committed than seen.';
+  return null;
+}
+function buildEntry(){                 // sends each answer by its question title
+  const p = new URLSearchParams(), date = $('date').value, notes = $('notes').value.trim();
+  const id = title => { if (!E[title]) throw new Error('No form entry ID for ' + title); return 'entry.' + E[title]; };
+  const add = (title, v) => { if (v !== null && v !== undefined && v !== '') p.append(id(title), v); };
+  const time = (title, v) => { const [h, m] = v.split(':'); p.append(id(title) + '_hour', h); p.append(id(title) + '_minute', m); };
+  const [yy, mm, dd] = date.split('-');
+  p.append(id('Date') + '_year', yy); p.append(id('Date') + '_month', +mm); p.append(id('Date') + '_day', +dd);
+  add('Day type', sel.day);
+  if (isOff()){
+    add('off:Reason not hunted', sel.reason); add('off:Notes', notes);
+    for (const [el, title] of OFF_NUMS) add('off:' + title, num(el));
+  } else {
+    add('Ducks recovered', total()); add('Hunters', hunters);
+    time('Start time', $('start').value); time('Stop time', $('stop').value);
+    SPECIES.forEach(n => add(n, counts[n]));
+    FLOCKS.forEach(n => add(n, flocks[n]));
+    add('Who hunted', names.filter(n => who.has(n)).join(', '));
+    for (const k in PICK) if (k !== 'day' && k !== 'reason') add(PICK[k][0], sel[k]);
+    for (const [el, title] of NUMS) add(title, num(el));
+    for (const [el, title] of TEXTS) add(title, $(el).value.trim());
+    add('Notes', notes);
+    // A second entry for a day only fills gaps, so don't send the weather twice from the same phone.
+    if (wx && wx.date === date && !store.get('logged', []).includes(date)){
+      add('7 am temp (°F)', fix(wx.temp, 1)); add('7 am wind', wx.dir); add('Wind speed (mph)', fix(wx.wind, 1));
+      add('Rain, prior 7 days (in)', fix(wx.rain, 2));
+      if (CFG.river){ add('River stage (ft)', fix(wx.stage, 2)); add('3-day stage change (ft)', fix(wx.change, 2)); }
+      if (wx.north) NORTH.forEach((g, i) => add(g.label + ' 3-day high (°F)', fix(wx.north[i], 0)));
+    }
+  }
+  p.append('fvv', 1); p.append('pageHistory', isOff() ? '0,4' : '0,1,2,3');
+  return p;
+}
+$('submit').addEventListener('click', async () => {
+  if (editing){ addNames(); editing = false; renderChips(); }
+  if (!FORM) return toast('This page is not connected to a Sheet yet. Nothing was saved.', true);
+  const bad = problem(); if (bad) return toast(bad, true);
+  const n = total(), off = isOff(), date = $('date').value;
+  if (!off && n === 0 && !confirm('Log a hunt with 0 ducks?')) return;
+  const btn = $('submit'); btn.disabled = true; btn.textContent = 'Logging…';
+  let body;
+  try { body = buildEntry(); } catch (e) { btn.disabled = false; renderChips(); return toast(e.message, true); }
+  try {
+    await fetch(FORM, {method: 'POST', mode: 'no-cors', body});
+    if (!off) store.set('logged', [...store.get('logged', []), date].slice(-60));
+    toast(off ? 'Logged the day ✓' : `Logged ${n} duck${n === 1 ? '' : 's'} ✓`);
+    resetForm(); scrollTo(0, 0);
+  } catch (e) {
+    toast('Could not reach Google. Check signal and tap Log again.', true);
+  } finally { btn.disabled = false; renderChips(); }
+});
+
+// ============================ START ============================
+document.querySelectorAll('[data-need]').forEach(el => { if (!has(el.dataset.need)) el.remove(); });
+CFG.extras.forEach((x, i) => {         // the group's own fields, from "extras" in config.json
+  const id = 'extra' + i, box = document.createElement('div');
+  if (x.type === 'pick'){
+    PICK[id] = [x.title, x.choices];
+    box.innerHTML = `<div class="lbl">${esc(x.title)}</div><div class="chips" id="${id}"></div>`;
+  } else if (x.type === 'number'){
+    NUMS.push([id, x.title]);
+    box.innerHTML = `<div class="f"><label for="${id}">${esc(x.title)}</label><input id="${id}" inputmode="decimal" autocomplete="off"></div>`;
+  } else {
+    TEXTS.push([id, x.title]);
+    box.innerHTML = `<div class="lbl">${esc(x.title)}</div><input class="wide" id="${id}" autocomplete="off" aria-label="${esc(x.title)}">`;
+  }
+  $('extras').append(box);
+});
+$('sheetNote').innerHTML = CFG.sheetUrl ? `<a href="${esc(CFG.sheetUrl)}" rel="noopener">See the log</a> · ` : 'Not connected to a Sheet yet · ';
+$('species').innerHTML = SPECIES.map(n => stepper('bird', n, 0)).join('');
+if (!has("flocks")) $("flockHead").textContent = "Lost birds";
+$('flocks').innerHTML = FLOCKS.map(n => stepper('flock', n)).join('');
+$('hunters').innerHTML = stepper('hunters', 'Hunters', 0);
+resetForm();
+</script>
+</body>
+</html>
